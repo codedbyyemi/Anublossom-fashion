@@ -1,145 +1,128 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaWhatsapp, FaMapMarkerAlt, FaPhone, FaEnvelope, FaClock } from 'react-icons/fa';
+import { MapPin, Phone, Mail, Clock, Instagram, Facebook, Twitter, MessageCircle } from 'lucide-react';
+import WhatsAppFloat from '../components/WhatsAppFloat';
 
-const Contact = () => {
+export default function Contact() {
   const contactInfo = [
     {
-      icon: FaMapMarkerAlt,
-      title: 'Visit Us',
-      details: ['123 Fashion Avenue', 'Lagos, Nigeria'],
+      icon: MapPin,
+      title: 'Our Location',
+      details: ['123 Fashion Street', 'Victoria Island, Lagos', 'Nigeria'],
     },
     {
-      icon: FaPhone,
-      title: 'Call Us',
-      details: ['+234 123 456 7890', '+234 123 456 7891'],
+      icon: Phone,
+      title: 'Phone Numbers',
+      details: ['+234 800 000 0000', '+234 801 234 5678'],
     },
     {
-      icon: FaEnvelope,
-      title: 'Email Us',
-      details: ['info@anublossom.com', 'bookings@anublossom.com'],
+      icon: Mail,
+      title: 'Email Address',
+      details: ['info@anublossom.com', 'orders@anublossom.com'],
     },
     {
-      icon: FaClock,
+      icon: Clock,
       title: 'Working Hours',
-      details: ['Monday - Saturday: 9am - 6pm', 'Sunday: Closed'],
+      details: ['Mon - Fri: 9:00 AM - 6:00 PM', 'Sat: 10:00 AM - 4:00 PM', 'Sun: Closed'],
     },
   ];
 
-  const whatsappMessages = [
-    {
-      title: 'General Inquiry',
-      message: "Hello, I'd like to learn more about your fashion services.",
-    },
-    {
-      title: 'Bridal Consultation',
-      message: "Hello, I'm interested in scheduling a bridal consultation.",
-    },
-    {
-      title: 'Custom Design',
-      message: "Hello, I'd like to discuss a custom design project.",
-    },
+  const socialLinks = [
+    { icon: Instagram, name: 'Instagram', url: 'https://instagram.com/anublossom' },
+    { icon: Facebook, name: 'Facebook', url: 'https://facebook.com/anublossom' },
+    { icon: Twitter, name: 'Twitter', url: 'https://twitter.com/anublossom' },
   ];
 
   return (
-    <div className="pt-20 min-h-screen">
-      {/* Header */}
-      <section className="bg-gray-50 dark:bg-gray-900 py-16">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <h1 className="heading-primary mb-4">Contact Us</h1>
-            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Get in touch with us to discuss your fashion needs
-            </p>
-          </motion.div>
-        </div>
-      </section>
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-purple-50 dark:from-gray-900 dark:via-purple-900/20 dark:to-gray-900 pt-20">
+      <div className="container mx-auto px-4 py-20">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-20"
+        >
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+            Get In Touch
+          </h1>
+          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            We'd love to hear from you. Reach out to us for enquiries, bookings, or just to say hello!
+          </p>
+        </motion.div>
 
-      {/* Contact Info Grid */}
-      <section className="section-padding">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-            {contactInfo.map((item, index) => (
-              <motion.div
+        {/* Contact Cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+          {contactInfo.map((info, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl text-center"
+            >
+              <div className="w-16 h-16 bg-gradient-to-br from-pink-500 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <info.icon className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">{info.title}</h3>
+              {info.details.map((detail, idx) => (
+                <p key={idx} className="text-gray-600 dark:text-gray-300">
+                  {detail}
+                </p>
+              ))}
+            </motion.div>
+          ))}
+        </div>
+
+        {/* WhatsApp CTA */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          className="bg-gradient-to-r from-pink-600 to-purple-600 rounded-3xl p-12 text-center text-white mb-20 shadow-2xl"
+        >
+          <MessageCircle className="h-16 w-16 mx-auto mb-6" />
+          <h2 className="text-3xl font-bold mb-4">Chat With Us on WhatsApp</h2>
+          <p className="text-pink-100 mb-8 max-w-2xl mx-auto">
+            Get instant responses to your enquiries. Our team is ready to help you with consultations, bookings, and any questions you may have.
+          </p>
+          <a
+            href="https://wa.me/2348000000000?text=Hello%20ANUBLOSSOM,%20I'd%20like%20to%20make%20an%20enquiry"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <button className="bg-white text-purple-600 hover:bg-gray-100 px-8 py-6 rounded-full text-lg shadow-lg flex items-center justify-center">
+              <MessageCircle className="mr-2 h-5 w-5" />
+              Start Chatting
+            </button>
+          </a>
+        </motion.div>
+
+        {/* Social Media */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center"
+        >
+          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">Follow Us</h3>
+          <div className="flex justify-center gap-6">
+            {socialLinks.map((social, index) => (
+              <a
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="text-center"
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-14 h-14 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center hover:bg-gradient-to-br hover:from-pink-500 hover:to-purple-500 hover:text-white transition-all duration-300 shadow-lg group"
               >
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-primary-100 dark:bg-primary-900 rounded-full mb-4">
-                  <item.icon className="text-2xl text-primary-600 dark:text-primary-400" />
-                </div>
-                <h3 className="font-display font-semibold text-gray-900 dark:text-white mb-2">
-                  {item.title}
-                </h3>
-                {item.details.map((detail, i) => (
-                  <p key={i} className="text-gray-600 dark:text-gray-400 text-sm">
-                    {detail}
-                  </p>
-                ))}
-              </motion.div>
+                <social.icon className="h-6 w-6 text-gray-600 dark:text-gray-300 group-hover:text-white" />
+              </a>
             ))}
           </div>
+        </motion.div>
+      </div>
 
-          {/* WhatsApp Quick Messages */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="max-w-3xl mx-auto"
-          >
-            <h2 className="heading-tertiary text-center mb-8">
-              Quick WhatsApp Messages
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {whatsappMessages.map((item, index) => (
-                <motion.a
-                  key={index}
-                  href={`https://wa.me/2341234567890?text=${encodeURIComponent(item.message)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col items-center p-6 bg-green-50 dark:bg-green-900/20 rounded-lg hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors group"
-                  whileHover={{ y: -5 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <FaWhatsapp className="text-3xl text-green-600 dark:text-green-400 mb-3" />
-                  <h3 className="font-display font-semibold text-gray-900 dark:text-white mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 text-center">
-                    Click to chat on WhatsApp
-                  </p>
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Map Placeholder */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="mt-16"
-          >
-            <div className="bg-gray-200 dark:bg-gray-700 rounded-lg h-96 flex items-center justify-center">
-              <p className="text-gray-600 dark:text-gray-400">
-                Interactive Map - Location: Lagos, Nigeria
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <WhatsAppFloat />
     </div>
   );
-};
-
-export default Contact;
+}
